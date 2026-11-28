@@ -224,46 +224,59 @@
   .cf-row { grid-template-columns: 1fr; }
 }
 
-/* ── MOBILE OPTIMISATION ── */
-@media (max-width: 600px) {
+/* ── MOBILE ── */
+/* Ensure nothing bleeds wider than the viewport */
+body { overflow-x: hidden; }
+
+@media (max-width: 768px) {
+  /* give containers a safe side gutter */
+  .container { padding-left: 20px; padding-right: 20px; }
+
   /* hero */
-  .book-hero { padding: 40px 0 36px; }
+  .book-hero { padding: 44px 0 36px; }
+  .book-hero h1 { font-size: clamp(1.4rem, 6vw, 2rem); max-width: 100%; }
+  .book-hero-sub { font-size: .95rem; }
 
   /* VSL */
   .vsl-placeholder-wrap { max-width: 100%; }
 
-  /* calc */
-  .book-calc { padding: 44px 0 56px; }
-  .calc-heading { font-size: 1.35rem; }
-  .calc-sub { font-size: .88rem; margin-bottom: 28px; }
-  .calc-progress { margin-bottom: 28px; }
+  /* contact */
+  .book-contact { padding: 48px 0; }
+  .book-contact-inner { grid-template-columns: 1fr; gap: 32px; }
+  .contact-col-left h2 { font-size: 1.3rem; }
+  .contact-form-box { padding: 22px 18px; }
+  .cf-row { grid-template-columns: 1fr; }
+
+  /* calculator */
+  .book-calc { padding: 48px 0 64px; }
+  .calc-heading { font-size: 1.3rem; }
+  .calc-sub { font-size: .9rem; margin-bottom: 28px; }
+  .calc-progress { margin-bottom: 24px; }
+  .cp-dot { width: 24px; height: 24px; font-size: .65rem; flex: 0 0 24px; }
 
   /* choice cards */
   .choice-2 { grid-template-columns: 1fr; }
-
-  /* addon rows — stack price below on mobile */
-  .addon-row { padding: 14px 12px; gap: 10px; flex-wrap: wrap; }
-  .addon-info { flex: 1 1 100%; }
-  .addon-price-col { flex: 0 0 auto; align-items: flex-start; min-width: unset; }
-  .addon-price { font-size: .88rem; }
-  .addon-price-note { font-size: .72rem; }
+  .choice-card { padding: 16px 14px; }
 
   /* game counter */
-  .game-counter { width: 100%; justify-content: space-between; }
+  .game-counter { width: auto; }
+
+  /* addon rows — price stacks below info on narrow screens */
+  .addon-row { flex-wrap: wrap; padding: 14px 12px; gap: 8px; }
+  .addon-info { flex: 1 1 calc(100% - 28px); }
+  .addon-price-col { flex: 0 0 100%; align-items: flex-start; padding-left: 32px; }
+  .addon-price { font-size: .9rem; }
+  .addon-price-note { font-size: .72rem; }
 
   /* result */
   .result-total { font-size: 2.4rem; }
-  .result-row { font-size: .84rem; }
-  .btn-result-cta { width: 100%; text-align: center; padding: 16px 20px; font-size: .78rem; }
-
-  /* contact */
-  .book-contact { padding: 44px 0; }
-  .contact-col-left h2 { font-size: 1.3rem; }
-  .contact-form-box { padding: 22px 18px; }
+  .result-row { font-size: .84rem; gap: 10px; }
+  .btn-result-cta { width: 100%; text-align: center; padding: 16px 20px; font-size: .8rem; }
 
   /* sticky bar */
-  .price-bar { padding: 12px 18px; }
+  .price-bar { padding: 12px 20px; }
   .pb-amount { font-size: 1.2rem; }
+  .btn-pb { width: 100%; text-align: center; }
 }
 
 /* ── CALCULATOR ── */
@@ -611,7 +624,7 @@
 <body>
 
 <!-- NAV (matches main site) -->
-<nav id="nav" class="scrolled">
+<nav id="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
       <img src="/logo-white.png" alt="PuckPro Media" />
@@ -903,6 +916,16 @@
 </footer>
 
 <script src="/main.js"></script>
+<script>
+// This page has a white background — keep nav in scrolled (dark) state always
+(function(){
+  var nav = document.getElementById('nav');
+  if(nav){
+    nav.classList.add('scrolled');
+    window.addEventListener('scroll', function(){ nav.classList.add('scrolled'); }, {passive:true});
+  }
+})();
+</script>
 <script>
 (function(){
 'use strict';
