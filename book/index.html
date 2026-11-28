@@ -737,7 +737,7 @@
             </div>
             <div class="addon-price-col">
               <span class="addon-price" id="p-social">$50</span>
-              <span class="addon-price-note">per clip</span>
+              <span class="addon-price-note">per short</span>
             </div>
           </div>
 
@@ -999,6 +999,9 @@ window.adjustSocial = function(d){
   S.socialQty = Math.min(S.games, Math.max(1, S.socialQty + d));
   var sc = document.getElementById('socialCount');
   if(sc) sc.textContent = S.socialQty;
+  // update the price shown in the addon card
+  var sEl = document.getElementById('p-social');
+  if(sEl) sEl.textContent = S.socialQty > 1 ? '$'+(S.socialQty*50) : '$50';
   updateBar();
 };
 
@@ -1023,7 +1026,7 @@ function updateAddonPrices(){
   var maxNote = document.getElementById('social-max-note');
   if(maxNote) maxNote.textContent = 'max '+n+' (1 per game)';
   if(S.socialQty > n) { S.socialQty = n; var sc=document.getElementById('socialCount'); if(sc) sc.textContent=n; }
-  if(sEl) sEl.textContent = '$50';
+  if(sEl) sEl.textContent = S.addons.social && S.socialQty > 1 ? '$'+(S.socialQty*50) : '$50';
 }
 
 /* ── TOTAL ── */
