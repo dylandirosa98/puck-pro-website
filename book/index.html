@@ -944,8 +944,8 @@ function recruitPrice(n){
 }
 
 // --- Hype video pricing ---
-// Price based on TOTAL games: $200/game up to 5, then $150/game above 5
-// Delivered as multiple videos (max 5 games each) but priced as one job
+// Hype pricing v3: total games → $200×n up to 5, then $1000+$150×(n-5) above 5
+// Delivery split into max-5-game videos. 10 games=$1,750. 20 games=$3,250.
 function hypePrice(n){
   var price = n<=5 ? 200*n : 1000 + 150*(n-5);
   var chunks = splitGames(n);
