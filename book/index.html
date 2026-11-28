@@ -704,7 +704,7 @@ body { overflow-x: hidden; }
           </div>
         </div>
         <div class="step-nav">
-          <button class="btn-next" id="next-0" onclick="goStep(1)" disabled>Continue →</button>
+          <button class="btn-next" id="next-0" onclick="userNavigated=true;goStep(1)" disabled>Continue →</button>
         </div>
       </div>
 
@@ -725,8 +725,8 @@ body { overflow-x: hidden; }
         <div id="gamePriceNote"></div>
 
         <div class="step-nav">
-          <button class="btn-back" onclick="goStep(0)">← Back</button>
-          <button class="btn-next" onclick="goStep(2)">Continue →</button>
+          <button class="btn-back" onclick="userNavigated=true;goStep(0)">← Back</button>
+          <button class="btn-next" onclick="userNavigated=true;goStep(2)">Continue →</button>
         </div>
       </div>
 
@@ -799,8 +799,8 @@ body { overflow-x: hidden; }
         </div>
 
         <div class="step-nav">
-          <button class="btn-back" onclick="goStep(1)" id="back-2">← Back</button>
-          <button class="btn-next" onclick="showResult()">Build My Package →</button>
+          <button class="btn-back" onclick="userNavigated=true;goStep(1)" id="back-2">← Back</button>
+          <button class="btn-next" onclick="userNavigated=true;showResult()">Build My Package →</button>
         </div>
       </div>
 
@@ -875,7 +875,7 @@ body { overflow-x: hidden; }
     <span class="pb-amount" id="pbAmount">$0</span>
     <span class="pb-items" id="pbItems"></span>
   </div>
-  <button class="btn-pb" onclick="showResult()">See Full Breakdown →</button>
+  <button class="btn-pb" onclick="userNavigated=true;showResult()">See Full Breakdown →</button>
 </div>
 
 <!-- FOOTER (matches main site) -->
@@ -917,9 +917,13 @@ body { overflow-x: hidden; }
 
 <script src="/main.js"></script>
 <script>
-// Force scroll to top on load (prevent anchor jumping)
+// Disable browser scroll restoration so it can't jump back to a saved position
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// Strip any URL hash and force scroll to top
 if(window.location.hash) history.replaceState(null, '', window.location.pathname);
 window.scrollTo(0, 0);
+// Belt-and-suspenders: also force on DOMContentLoaded in case anything runs after
+document.addEventListener('DOMContentLoaded', function(){ window.scrollTo(0, 0); });
 
 // White-bg page: force nav into scrolled state immediately and on every scroll
 (function(){
@@ -995,6 +999,7 @@ var S = { service:null, games:1, addons:{recruiting:false,hype:false,social:fals
 var currentStep = 0;
 
 /* ── NAV ── */
+var userNavigated = false;
 window.goStep = function(step){
   document.getElementById('step-'+currentStep).classList.remove('active');
   document.getElementById('calc-result').classList.remove('active');
@@ -1013,7 +1018,7 @@ window.goStep = function(step){
   }
   if(step===2){ updateAddonPrices(); }
   updateBar();
-  window.scrollTo({top:document.getElementById('calculator').offsetTop - 80, behavior:'smooth'});
+  if(userNavigated) window.scrollTo({top:document.getElementById('calculator').offsetTop - 80, behavior:'smooth'});
 };
 
 window.showResult = function(){
@@ -1024,7 +1029,7 @@ window.showResult = function(){
   document.getElementById('calc-result').classList.add('active');
   renderResult();
   updateBar();
-  window.scrollTo({top:document.getElementById('calculator').offsetTop - 80, behavior:'smooth'});
+  if(userNavigated) window.scrollTo({top:document.getElementById('calculator').offsetTop - 80, behavior:'smooth'});
   if(window.fbq) fbq('trackCustom','PackageCalculated',{service:S.service,games:S.games});
 };
 
