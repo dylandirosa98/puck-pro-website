@@ -999,9 +999,11 @@ window.adjustSocial = function(d){
   S.socialQty = Math.min(S.games, Math.max(1, S.socialQty + d));
   var sc = document.getElementById('socialCount');
   if(sc) sc.textContent = S.socialQty;
-  // update the price shown in the addon card
+  // update the price and note shown in the addon card
   var sEl = document.getElementById('p-social');
   if(sEl) sEl.textContent = S.socialQty > 1 ? '$'+(S.socialQty*50) : '$50';
+  var spn = document.querySelector('#addon-social .addon-price-note');
+  if(spn) spn.textContent = S.socialQty > 1 ? S.socialQty+' shorts' : 'per short';
   updateBar();
 };
 
@@ -1027,6 +1029,8 @@ function updateAddonPrices(){
   if(maxNote) maxNote.textContent = 'max '+n+' (1 per game)';
   if(S.socialQty > n) { S.socialQty = n; var sc=document.getElementById('socialCount'); if(sc) sc.textContent=n; }
   if(sEl) sEl.textContent = S.addons.social && S.socialQty > 1 ? '$'+(S.socialQty*50) : '$50';
+  var spn2 = document.querySelector('#addon-social .addon-price-note');
+  if(spn2) spn2.textContent = S.addons.social && S.socialQty > 1 ? S.socialQty+' shorts' : 'per short';
 }
 
 /* ── TOTAL ── */
