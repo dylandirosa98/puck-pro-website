@@ -443,11 +443,30 @@
   transition: color .14s, border-color .14s;
 }
 .addon-watch:hover { color: #0A0A0A; border-color: #aaa; }
+.addon-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
 .addon-price {
   font-family: 'Poppins', sans-serif;
   font-weight: 800; font-size: .88rem;
   color: #444; white-space: nowrap;
-  padding-top: 2px;
+}
+.addon-price-note {
+  font-size: .72rem;
+  color: #aaa;
+  white-space: nowrap;
+  text-align: right;
+}
+.social-qty-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
 }
 
 /* step nav */
@@ -674,7 +693,10 @@
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch Example
               </a>
             </div>
-            <span class="addon-price" id="p-recruiting">—</span>
+            <div class="addon-price-col">
+              <span class="addon-price" id="p-recruiting">—</span>
+              <span class="addon-price-note" id="pn-recruiting"></span>
+            </div>
           </div>
 
           <div class="addon-row" id="addon-hype" onclick="toggleAddon('hype', this)">
@@ -682,26 +704,41 @@
             <div class="addon-info">
               <strong>Hype Video / Montage</strong>
               <span>High energy mixtape style video with your best plays, slow mo, b roll, transitions, and music of your choice.</span>
-              <span id="hype-game-note" style="display:block;font-size:.78rem;color:#aaa;margin-top:3px;"></span>
               <br/>
               <a href="https://www.instagram.com/reel/DUy5niFDhA8/" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="addon-watch">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch Example
               </a>
             </div>
-            <span class="addon-price" id="p-hype">—</span>
+            <div class="addon-price-col">
+              <span class="addon-price" id="p-hype">—</span>
+              <span class="addon-price-note" id="pn-hype"></span>
+            </div>
           </div>
 
           <div class="addon-row" id="addon-social" onclick="toggleAddon('social', this)">
             <div class="addon-box"></div>
             <div class="addon-info">
-              <strong>Social Media Short</strong>
+              <strong>Social Media Shorts</strong>
               <span>10-20s highlight clips optimized for social media with text, slow mo, &amp; music, posted and collaborated with @puckpro_media on Instagram.</span>
               <br/>
               <a href="https://www.instagram.com/reel/Dfs3-yPSQTK/" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="addon-watch">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Watch Example
               </a>
+              <!-- quantity selector — only visible when selected -->
+              <div class="social-qty-row" id="social-qty-row" style="display:none;" onclick="event.stopPropagation()">
+                <span style="font-size:.78rem;color:#666;">How many clips?</span>
+                <div class="game-counter" style="transform:scale(.8);transform-origin:left center;margin:4px 0 0;">
+                  <button class="gc-btn" onclick="adjustSocial(-1)" aria-label="Fewer clips">−</button>
+                  <span class="gc-num" id="socialCount" style="font-size:1.1rem;min-width:40px;">1</span>
+                  <button class="gc-btn" onclick="adjustSocial(1)" aria-label="More clips">+</button>
+                </div>
+                <span id="social-max-note" style="font-size:.72rem;color:#aaa;"></span>
+              </div>
             </div>
-            <span class="addon-price" id="p-social">$50/game</span>
+            <div class="addon-price-col">
+              <span class="addon-price" id="p-social">$50</span>
+              <span class="addon-price-note">per clip</span>
+            </div>
           </div>
 
         </div>
@@ -861,7 +898,7 @@ function hypePrice(n){
 function fmt(n){ return '$'+n.toLocaleString(); }
 
 /* ── STATE ── */
-var S = { service:null, games:1, addons:{recruiting:false,hype:false,social:false} };
+var S = { service:null, games:1, addons:{recruiting:false,hype:false,social:false}, socialQty:1 };
 var currentStep = 0;
 
 /* ── NAV ── */
@@ -899,7 +936,9 @@ window.showResult = function(){
 };
 
 window.restartCalc = function(){
-  S = {service:null,games:1,addons:{recruiting:false,hype:false,social:false}};
+  S = {service:null,games:1,addons:{recruiting:false,hype:false,social:false},socialQty:1};
+  var qrow=document.getElementById('social-qty-row'); if(qrow) qrow.style.display='none';
+  var sc=document.getElementById('socialCount'); if(sc) sc.textContent='1';
   document.querySelectorAll('.choice-card').forEach(function(c){c.classList.remove('selected');});
   document.querySelectorAll('.addon-row').forEach(function(a){a.classList.remove('selected');});
   document.getElementById('gameCount').textContent='1';
@@ -947,7 +986,19 @@ function renderGameNote(){
 window.toggleAddon = function(key, el){
   S.addons[key] = !S.addons[key];
   el.classList.toggle('selected', S.addons[key]);
+  if(key==='social'){
+    var qrow = document.getElementById('social-qty-row');
+    if(qrow) qrow.style.display = S.addons.social ? 'flex' : 'none';
+    if(S.addons.social && S.socialQty < 1) S.socialQty = 1;
+  }
   updateAddonPrices();
+  updateBar();
+};
+
+window.adjustSocial = function(d){
+  S.socialQty = Math.min(S.games, Math.max(1, S.socialQty + d));
+  var sc = document.getElementById('socialCount');
+  if(sc) sc.textContent = S.socialQty;
   updateBar();
 };
 
@@ -958,40 +1009,21 @@ function updateAddonPrices(){
       sEl=document.getElementById('p-social');
   if(rEl){
     var ri = recruitPrice(n);
-    rEl.textContent = ri.multi
-      ? fmt(ri.price)+' (2 videos, 15% off)'
-      : fmt(ri.price);
-    // update addon description note
-    var rdesc = document.querySelector('#addon-recruiting .addon-info span');
-    if(rdesc){
-      if(ri.multi){
-        rdesc.textContent = 'At '+n+' games you\'ll get 2 recruiting videos ('+ri.half1+' games + '+ri.half2+' games), bundled at 15% off.';
-      } else {
-        rdesc.textContent = 'Your best plays organized by skill categories — built for coaches to quickly evaluate your player.';
-      }
-    }
+    rEl.textContent = fmt(ri.price);
+    var rpn = document.getElementById('pn-recruiting');
+    if(rpn) rpn.textContent = ri.multi ? '2 videos · 15% off ('+ri.half1+'+'+ri.half2+' games)' : '';
   }
   if(hEl){
     var hi = hypePrice(n);
-    hEl.textContent = hi.multi ? fmt(hi.price)+' (2 videos)' : fmt(hi.price);
-    var hnote = document.getElementById('hype-game-note');
-    if(hnote){
-      if(hi.multi){
-        hnote.textContent = '2 videos: '+hi.half1+' games + '+hi.half2+' games.';
-      } else {
-        hnote.textContent = 'Includes footage from all '+n+' game'+(n>1?'s':'')+'.';
-      }
-    }
-    var hdesc = document.querySelector('#addon-hype .addon-info span:first-of-type');
-    if(hdesc){
-      if(hi.multi){
-        hdesc.textContent = 'At '+n+' games you\'ll get 2 hype videos ('+hi.half1+' games + '+hi.half2+' games).';
-      } else {
-        hdesc.textContent = 'High energy mixtape style video with your best plays, slow mo, b roll, transitions, and music of your choice.';
-      }
-    }
+    hEl.textContent = fmt(hi.price);
+    var hpn = document.getElementById('pn-hype');
+    if(hpn) hpn.textContent = hi.multi ? '2 videos ('+hi.half1+'+'+hi.half2+' games)' : 'covers all '+n+' game'+(n>1?'s':'');
   }
-  if(sEl) sEl.textContent = n>1 ? fmt(50*n)+' ('+n+'×$50)' : '$50';
+  // social: update max note and clamp qty
+  var maxNote = document.getElementById('social-max-note');
+  if(maxNote) maxNote.textContent = 'max '+n+' (1 per game)';
+  if(S.socialQty > n) { S.socialQty = n; var sc=document.getElementById('socialCount'); if(sc) sc.textContent=n; }
+  if(sEl) sEl.textContent = '$50';
 }
 
 /* ── TOTAL ── */
@@ -1001,7 +1033,7 @@ function calcTotal(){
   if(S.games>0){ var r=gameRate(S.games); var f=r*S.games; total+=f; items.push(S.games+' game'+(S.games>1?'s':'')+' × '+fmt(r)); }
   if(S.addons.recruiting){ var ri=recruitPrice(S.games||1); total+=ri.price; items.push(ri.multi?'2 Recruiting videos (15% off): '+fmt(ri.price):'Recruiting video: '+fmt(ri.price)); }
   if(S.addons.hype){ var hi2=hypePrice(S.games||1); total+=hi2.price; items.push(hi2.multi?'2 Hype videos: '+fmt(hi2.price):'Hype video: '+fmt(hi2.price)); }
-  if(S.addons.social){ var sp=50*(S.games||1); total+=sp; items.push('Social shorts: '+fmt(sp)); }
+  if(S.addons.social){ var sp=50*S.socialQty; total+=sp; items.push('Social shorts ('+S.socialQty+'×$50): '+fmt(sp)); }
   return {total:total, items:items};
 }
 
@@ -1043,7 +1075,7 @@ function renderResult(){
       : 'Hype video <span style="font-size:.72rem;color:#888;font-weight:400;">(all '+n+' game'+(n>1?'s':'')+')</span>';
     html+='<div class="result-row"><span class="result-row-name">'+hLabel+'</span><span class="result-row-price">'+fmt(hi3.price)+'</span></div>';
   }
-  if(S.addons.social){ var sp=50*(n||1); html+='<div class="result-row"><span class="result-row-name">Social shorts</span><span class="result-row-price">'+fmt(sp)+'</span></div>'; }
+  if(S.addons.social){ var sp=50*S.socialQty; html+='<div class="result-row"><span class="result-row-name">Social shorts <span style="font-size:.72rem;color:#888;font-weight:400;">('+S.socialQty+' clip'+(S.socialQty>1?'s':'')+')</span></span><span class="result-row-price">'+fmt(sp)+'</span></div>'; }
   document.getElementById('result-breakdown').innerHTML=html;
 }
 
