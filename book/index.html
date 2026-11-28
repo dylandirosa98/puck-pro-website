@@ -944,13 +944,11 @@ function recruitPrice(n){
 }
 
 // --- Hype video pricing ---
-// $200/game up to 5 ($1,000 max), then +$150/game above 5; max 5 games/video
-// So each chunk is ≤5 games → always $200 × chunk
-function hypeSingle(g){ return 200*g; } // g always ≤5
+// Price based on TOTAL games: $200/game up to 5, then $150/game above 5
+// Delivered as multiple videos (max 5 games each) but priced as one job
 function hypePrice(n){
+  var price = n<=5 ? 200*n : 1000 + 150*(n-5);
   var chunks = splitGames(n);
-  var price = 0;
-  for(var i=0;i<chunks.length;i++) price += hypeSingle(chunks[i]);
   return {price: price, count: chunks.length, chunks: chunks};
 }
 
