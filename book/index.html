@@ -919,11 +919,12 @@ body { overflow-x: hidden; }
 <script>
 // Disable browser scroll restoration so it can't jump back to a saved position
 if('scrollRestoration' in history) history.scrollRestoration = 'manual';
-// Strip any URL hash and force scroll to top
+// Strip any URL hash and force scroll to top immediately
 if(window.location.hash) history.replaceState(null, '', window.location.pathname);
 window.scrollTo(0, 0);
-// Belt-and-suspenders: also force on DOMContentLoaded in case anything runs after
+// Also force on DOMContentLoaded and load — browser can restore scroll asynchronously
 document.addEventListener('DOMContentLoaded', function(){ window.scrollTo(0, 0); });
+window.addEventListener('load', function(){ window.scrollTo(0, 0); });
 
 // White-bg page: force nav into scrolled state immediately and on every scroll
 (function(){
