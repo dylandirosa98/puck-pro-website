@@ -930,11 +930,12 @@ function recruitPrice(n){
   var base = singlePrice(half1) + singlePrice(half2);
   return {price: Math.round(base * 0.85), multi:true, half1:half1, half2:half2};
 }
-function hypeSingle(n){ return n<=5 ? 200*n : 200*5 + 150*(n-5); }
+function hypeSingle(n){ return n<=5 ? 200*n : 1000 + 150*(n-5); }
 function hypePrice(n){
+  // Always price as one video across all games, split delivery at 4+ games
   if(n<=3) return {price: hypeSingle(n), multi:false};
   var half1=Math.ceil(n/2), half2=Math.floor(n/2);
-  return {price: hypeSingle(half1)+hypeSingle(half2), multi:true, half1:half1, half2:half2};
+  return {price: hypeSingle(n), multi:true, half1:half1, half2:half2};
 }
 function fmt(n){ return '$'+n.toLocaleString(); }
 
