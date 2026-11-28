@@ -917,6 +917,10 @@ body { overflow-x: hidden; }
 
 <script src="/main.js"></script>
 <script>
+// Force scroll to top on load (prevent anchor jumping)
+if(window.location.hash) history.replaceState(null, '', window.location.pathname);
+window.scrollTo(0, 0);
+
 // White-bg page: force nav into scrolled state immediately and on every scroll
 (function(){
   function lockNav(){
