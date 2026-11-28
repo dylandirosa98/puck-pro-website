@@ -852,7 +852,12 @@ function recruitPrice(n){
   var base = singlePrice(half1) + singlePrice(half2);
   return {price: Math.round(base * 0.85), multi:true, half1:half1, half2:half2};
 }
-function hypePrice(n){ return n<=5 ? 200*n : 200*5 + 150*(n-5); }
+function hypeSingle(n){ return n<=5 ? 200*n : 200*5 + 150*(n-5); }
+function hypePrice(n){
+  if(n<=3) return {price: hypeSingle(n), multi:false};
+  var half1=Math.ceil(n/2), half2=Math.floor(n/2);
+  return {price: hypeSingle(half1)+hypeSingle(half2), multi:true, half1:half1, half2:half2};
+}
 function fmt(n){ return '$'+n.toLocaleString(); }
 
 /* ── STATE ── */
@@ -967,9 +972,24 @@ function updateAddonPrices(){
     }
   }
   if(hEl){
-    hEl.textContent = fmt(hypePrice(n));
+    var hi = hypePrice(n);
+    hEl.textContent = hi.multi ? fmt(hi.price)+' (2 videos)' : fmt(hi.price);
     var hnote = document.getElementById('hype-game-note');
-    if(hnote) hnote.textContent = 'Includes footage from all '+n+' game'+(n>1?'s':'')+'.';
+    if(hnote){
+      if(hi.multi){
+        hnote.textContent = '2 videos: '+hi.half1+' games + '+hi.half2+' games.';
+      } else {
+        hnote.textContent = 'Includes footage from all '+n+' game'+(n>1?'s':'')+'.';
+      }
+    }
+    var hdesc = document.querySelector('#addon-hype .addon-info span:first-of-type');
+    if(hdesc){
+      if(hi.multi){
+        hdesc.textContent = 'At '+n+' games you\'ll get 2 hype videos ('+hi.half1+' games + '+hi.half2+' games).';
+      } else {
+        hdesc.textContent = 'High-energy edit set to music — great for social, tryouts, or showcasing your player\'s style.';
+      }
+    }
   }
   if(sEl) sEl.textContent = n>1 ? fmt(50*n)+' ('+n+'×$50)' : '$50';
 }
@@ -980,7 +1000,7 @@ function calcTotal(){
   var total=0, items=[];
   if(S.games>0){ var r=gameRate(S.games); var f=r*S.games; total+=f; items.push(S.games+' game'+(S.games>1?'s':'')+' × '+fmt(r)); }
   if(S.addons.recruiting){ var ri=recruitPrice(S.games||1); total+=ri.price; items.push(ri.multi?'2 Recruiting videos (15% off): '+fmt(ri.price):'Recruiting video: '+fmt(ri.price)); }
-  if(S.addons.hype){ var hp=hypePrice(S.games||1); total+=hp; items.push('Hype video: '+fmt(hp)); }
+  if(S.addons.hype){ var hi2=hypePrice(S.games||1); total+=hi2.price; items.push(hi2.multi?'2 Hype videos: '+fmt(hi2.price):'Hype video: '+fmt(hi2.price)); }
   if(S.addons.social){ var sp=50*(S.games||1); total+=sp; items.push('Social shorts: '+fmt(sp)); }
   return {total:total, items:items};
 }
@@ -1016,7 +1036,13 @@ function renderResult(){
     var rLabel = ri2.multi ? '2 Recruiting videos <span style="font-size:.72rem;color:#888;font-weight:400;">('+ri2.half1+'+'+ri2.half2+' games, 15% off)</span>' : 'Recruiting video';
     html+='<div class="result-row"><span class="result-row-name">'+rLabel+'</span><span class="result-row-price">'+fmt(ri2.price)+'</span></div>';
   }
-  if(S.addons.hype){ var hp=hypePrice(n); html+='<div class="result-row"><span class="result-row-name">Hype video <span style="font-size:.72rem;color:#888;font-weight:400;">(all '+n+' game'+(n>1?'s':'')+')</span></span><span class="result-row-price">'+fmt(hp)+'</span></div>'; }
+  if(S.addons.hype){
+    var hi3=hypePrice(n);
+    var hLabel = hi3.multi
+      ? '2 Hype videos <span style="font-size:.72rem;color:#888;font-weight:400;">('+hi3.half1+' games + '+hi3.half2+' games)</span>'
+      : 'Hype video <span style="font-size:.72rem;color:#888;font-weight:400;">(all '+n+' game'+(n>1?'s':'')+')</span>';
+    html+='<div class="result-row"><span class="result-row-name">'+hLabel+'</span><span class="result-row-price">'+fmt(hi3.price)+'</span></div>';
+  }
   if(S.addons.social){ var sp=50*(n||1); html+='<div class="result-row"><span class="result-row-name">Social shorts</span><span class="result-row-price">'+fmt(sp)+'</span></div>'; }
   document.getElementById('result-breakdown').innerHTML=html;
 }
