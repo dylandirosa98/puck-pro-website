@@ -624,7 +624,7 @@ body { overflow-x: hidden; }
 <body>
 
 <!-- NAV (matches main site) -->
-<nav id="nav">
+<nav id="nav" class="scrolled" style="background:#fff;border-bottom:1px solid rgba(0,0,0,.08);">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
       <img src="/logo-white.png" alt="PuckPro Media" />
@@ -917,13 +917,15 @@ body { overflow-x: hidden; }
 
 <script src="/main.js"></script>
 <script>
-// This page has a white background — keep nav in scrolled (dark) state always
+// White-bg page: force nav into scrolled state immediately and on every scroll
 (function(){
-  var nav = document.getElementById('nav');
-  if(nav){
-    nav.classList.add('scrolled');
-    window.addEventListener('scroll', function(){ nav.classList.add('scrolled'); }, {passive:true});
+  function lockNav(){
+    var nav = document.getElementById('nav');
+    if(nav) nav.classList.add('scrolled');
   }
+  lockNav();
+  window.addEventListener('scroll', lockNav, {passive:true});
+  document.addEventListener('DOMContentLoaded', lockNav);
 })();
 </script>
 <script>
