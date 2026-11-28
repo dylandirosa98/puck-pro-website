@@ -241,11 +241,12 @@
   /* choice cards */
   .choice-2 { grid-template-columns: 1fr; }
 
-  /* addon rows */
-  .addon-row { padding: 14px 14px; gap: 10px; }
-  .addon-price-col { align-items: flex-end; min-width: 60px; }
-  .addon-price { font-size: .82rem; }
-  .addon-price-note { font-size: .67rem; }
+  /* addon rows — stack price below on mobile */
+  .addon-row { padding: 14px 12px; gap: 10px; flex-wrap: wrap; }
+  .addon-info { flex: 1 1 100%; }
+  .addon-price-col { flex: 0 0 auto; align-items: flex-start; min-width: unset; }
+  .addon-price { font-size: .88rem; }
+  .addon-price-note { font-size: .72rem; }
 
   /* game counter */
   .game-counter { width: 100%; justify-content: space-between; }
@@ -918,25 +919,47 @@ function gameRate(n){
   for(var i=0;i<TIERS.length;i++) if(n>=TIERS[i].min && n<=TIERS[i].max) return TIERS[i].rate;
   return 450;
 }
-function recruitPrice(n){
-  // Returns {price, multi} where multi=true means 2 videos
-  if(n<=3) return {price:400, multi:false};
-  if(n===4) return {price:500, multi:false};
-  if(n===5) return {price:600, multi:false};
-  if(n===6) return {price:700, multi:false};
-  // 7+ games → split into two videos, each covering ceil(n/2) games
-  var half1 = Math.ceil(n/2), half2 = Math.floor(n/2);
-  function singlePrice(g){ return g<=3?400:g===4?500:g===5?600:700; }
-  var base = singlePrice(half1) + singlePrice(half2);
-  return {price: Math.round(base * 0.85), multi:true, half1:half1, half2:half2};
+// --- Shared split helper: max 5 games per video ---
+// Returns array of game counts per video, e.g. 12 games → [5,5,2] (3 videos)
+function splitGames(n){
+  var vids = Math.ceil(n/5);
+  var result = [];
+  var remaining = n;
+  for(var i=0;i<vids;i++){
+    var chunk = Math.ceil(remaining/(vids-i));
+    result.push(chunk);
+    remaining -= chunk;
+  }
+  return result; // e.g. 12 → [4,4,4], 16 → [4,4,4,4], 15 → [5,5,5]
 }
-// hype: $200/game up to 5 games ($1,000 cap), then $150/game above 5
-function hypeSingle(n){ return n<=5 ? 200*n : 1000 + 150*(n-5); }
+
+// --- Recruiting video pricing ---
+// 1-3 games=$400, 4=$500, 5=$600, 6=$700; max 5 games/video
+function recruitSingle(g){ return g<=3?400:g===4?500:g===5?600:700; }
+function recruitPrice(n){
+  var chunks = splitGames(n);
+  var price = 0;
+  for(var i=0;i<chunks.length;i++) price += recruitSingle(chunks[i]);
+  return {price: price, count: chunks.length, chunks: chunks};
+}
+
+// --- Hype video pricing ---
+// $200/game up to 5 ($1,000 max), then +$150/game above 5; max 5 games/video
+// So each chunk is ≤5 games → always $200 × chunk
+function hypeSingle(g){ return 200*g; } // g always ≤5
 function hypePrice(n){
-  // Always price as one video across all games, split delivery at 4+ games
-  if(n<=3) return {price: hypeSingle(n), multi:false};
-  var half1=Math.ceil(n/2), half2=Math.floor(n/2);
-  return {price: hypeSingle(n), multi:true, half1:half1, half2:half2};
+  var chunks = splitGames(n);
+  var price = 0;
+  for(var i=0;i<chunks.length;i++) price += hypeSingle(chunks[i]);
+  return {price: price, count: chunks.length, chunks: chunks};
+}
+
+// --- Video note helper ---
+function videoNote(chunks){
+  // e.g. [5,5,2] → "5 games included in each" if all equal, else "5 / 5 / 2 games"
+  var allSame = chunks.every(function(c){ return c===chunks[0]; });
+  if(allSame) return chunks[0]+' games included in each';
+  return chunks.join(' / ')+' games';
 }
 function fmt(n){ return '$'+n.toLocaleString(); }
 
@@ -1004,7 +1027,7 @@ window.selectService = function(val, el){
 
 /* ── STEP 2 ── */
 window.adjustGames = function(d){
-  S.games = Math.max(1, S.games+d);
+  S.games = Math.min(20, Math.max(1, S.games+d));
   document.getElementById('gameCount').textContent = S.games;
   renderGameNote();
   updateAddonPrices();
@@ -1059,13 +1082,13 @@ function updateAddonPrices(){
     var ri = recruitPrice(n);
     rEl.textContent = fmt(ri.price);
     var rpn = document.getElementById('pn-recruiting');
-    if(rpn) rpn.textContent = ri.multi ? '2 videos ('+ri.half1+'+'+ri.half2+' games)' : '';
+    if(rpn) rpn.textContent = ri.count > 1 ? ri.count+' videos · '+videoNote(ri.chunks) : '';
   }
   if(hEl){
     var hi = hypePrice(n);
     hEl.textContent = fmt(hi.price);
     var hpn = document.getElementById('pn-hype');
-    if(hpn) hpn.textContent = hi.multi ? '2 videos ('+hi.half1+'+'+hi.half2+' games)' : 'covers all '+n+' game'+(n>1?'s':'');
+    if(hpn) hpn.textContent = hi.count > 1 ? hi.count+' videos · '+videoNote(hi.chunks) : 'covers all '+n+' game'+(n>1?'s':'');
   }
   // social: update max note and clamp qty
   var maxNote = document.getElementById('social-max-note');
@@ -1081,8 +1104,8 @@ function calcTotal(){
   if(S.service==='edit') return {total:600, items:['Editing only — exact quote on call']};
   var total=0, items=[];
   if(S.games>0){ var r=gameRate(S.games); var f=r*S.games; total+=f; items.push(S.games+' game'+(S.games>1?'s':'')+' × '+fmt(r)); }
-  if(S.addons.recruiting){ var ri=recruitPrice(S.games||1); total+=ri.price; items.push(ri.multi?'2 Recruiting videos: '+fmt(ri.price):'Recruiting video: '+fmt(ri.price)); }
-  if(S.addons.hype){ var hi2=hypePrice(S.games||1); total+=hi2.price; items.push(hi2.multi?'2 Hype videos: '+fmt(hi2.price):'Hype video: '+fmt(hi2.price)); }
+  if(S.addons.recruiting){ var ri=recruitPrice(S.games||1); total+=ri.price; items.push((ri.count>1?ri.count+'× ':'')+' Recruiting video'+(ri.count>1?'s':'')+': '+fmt(ri.price)); }
+  if(S.addons.hype){ var hi2=hypePrice(S.games||1); total+=hi2.price; items.push((hi2.count>1?hi2.count+'× ':'')+' Hype video'+(hi2.count>1?'s':'')+': '+fmt(hi2.price)); }
   if(S.addons.social){ var sp=50*S.socialQty; total+=sp; items.push('Social shorts ('+S.socialQty+'×$50): '+fmt(sp)); }
   return {total:total, items:items};
 }
@@ -1115,14 +1138,16 @@ function renderResult(){
   }
   if(S.addons.recruiting){
     var ri2=recruitPrice(n);
-    var rLabel = ri2.multi ? '2 Recruiting videos <span style="font-size:.72rem;color:#888;font-weight:400;">('+ri2.half1+'+'+ri2.half2+' games)</span>' : 'Recruiting video';
+    var rName = ri2.count>1 ? ri2.count+' Recruiting Videos' : 'Recruiting Video';
+    var rNote = ri2.count>1 ? ' · '+videoNote(ri2.chunks) : '';
+    var rLabel = rName+'<span style="font-size:.72rem;color:#888;font-weight:400;">'+rNote+'</span>';
     html+='<div class="result-row"><span class="result-row-name">'+rLabel+'</span><span class="result-row-price">'+fmt(ri2.price)+'</span></div>';
   }
   if(S.addons.hype){
     var hi3=hypePrice(n);
-    var hLabel = hi3.multi
-      ? '2 Hype videos <span style="font-size:.72rem;color:#888;font-weight:400;">('+hi3.half1+' games + '+hi3.half2+' games)</span>'
-      : 'Hype video <span style="font-size:.72rem;color:#888;font-weight:400;">(all '+n+' game'+(n>1?'s':'')+')</span>';
+    var hName = hi3.count>1 ? hi3.count+' Hype Videos' : 'Hype Video';
+    var hNote = hi3.count>1 ? ' · '+videoNote(hi3.chunks) : ' · all '+n+' game'+(n>1?'s':'');
+    var hLabel = hName+'<span style="font-size:.72rem;color:#888;font-weight:400;">'+hNote+'</span>';
     html+='<div class="result-row"><span class="result-row-name">'+hLabel+'</span><span class="result-row-price">'+fmt(hi3.price)+'</span></div>';
   }
   if(S.addons.social){ var sp=50*S.socialQty; html+='<div class="result-row"><span class="result-row-name">Social shorts <span style="font-size:.72rem;color:#888;font-weight:400;">('+S.socialQty+' clip'+(S.socialQty>1?'s':'')+')</span></span><span class="result-row-price">'+fmt(sp)+'</span></div>'; }
