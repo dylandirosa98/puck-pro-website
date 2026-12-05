@@ -76,6 +76,52 @@
 }
 .qc-hero-cta:hover { background: #a50d26; }
 
+/* Deliverable tooltips */
+.tip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dashed rgba(0,0,0,.3);
+  display: inline;
+}
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0A0A0A;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 9px 13px;
+  border-radius: 5px;
+  width: 240px;
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18);
+}
+.tip::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #0A0A0A;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+  z-index: 10;
+}
+.tip:hover::after,
+.tip:hover::before { opacity: 1; }
+
 /* VSL */
 .vsl-wrap {
   max-width: 800px;
@@ -428,7 +474,6 @@
     <p class="qc-eyebrow">Quebec International Pee-Wee Tournament</p>
     <h1>Make Your Quebec Experience Last Forever With Professional Media</h1>
     <p class="qc-hero-sub">Capture every moment of this once-in-a-lifetime tournament with PuckPro Media's photography &amp; videography services — from the first faceoff to the final buzzer.</p>
-    <a href="https://calendly.com/puckpromedia-info/talktopuckpro?hide_gdpr_banner=1" target="_blank" rel="noopener" class="qc-hero-cta">Book a Call to Reserve Your Spot</a>
   </div>
 </section>
 
@@ -467,11 +512,11 @@
         <div class="pkg-team-note">$350 per family · team of 15</div>
         <hr class="pkg-divider" />
         <ul class="pkg-features">
-          <li>Full game recordings — 2 tournament games + 1 scrimmage/exhibition</li>
-          <li>Action shot photography — 2 tournament games + 1 scrimmage/exhibition</li>
+          <li><span class="tip" data-tip="Full game recorded in 4K quality from a dedicated videographer &amp; camera angle. All shifts captured.">Full game recordings</span> — 2 tournament games + 1 scrimmage/exhibition</li>
+          <li><span class="tip" data-tip="100+ edited action shots of your team or player from a dedicated camera angle.">Action shot photography</span> — 2 tournament games + 1 scrimmage/exhibition</li>
           <li>Raw content delivered &amp; stored for every player</li>
-          <li>Mini-documentary: warmups, pre-game, cinematic b-roll &amp; full game recaps across all 3 games</li>
-          <li>Custom photo graphic for each player</li>
+          <li><span class="tip" data-tip="Behind-the-scenes footage including team warmups, pre-game chats, cinematic b-roll, and a full recap of all three games played. Think 'Hard Knocks' for youth hockey.">Mini-documentary</span>: warmups, pre-game, cinematic b-roll &amp; full game recaps across all 3 games</li>
+          <li><span class="tip" data-tip="Digital 'player card' graphic with team, name, number, and action photo. Perfect for sharing on social media.">Custom photo graphic</span> for each player</li>
         </ul>
         <div class="pkg-addon">+$500/additional game — full game recorded &amp; included in documentary</div>
         <a href="https://calendly.com/puckpromedia-info/talktopuckpro?hide_gdpr_banner=1" target="_blank" rel="noopener" class="pkg-cta">Reserve This Package</a>
@@ -487,11 +532,11 @@
         <div class="pkg-team-note">$150 per family · team of 15</div>
         <hr class="pkg-divider" />
         <ul class="pkg-features">
-          <li>Full game recordings — 2 tournament games</li>
-          <li>Action shot photography — 2 tournament games</li>
+          <li><span class="tip" data-tip="Full game recorded in 4K quality from a dedicated videographer &amp; camera angle. All shifts captured.">Full game recordings</span> — 2 tournament games</li>
+          <li><span class="tip" data-tip="100+ edited action shots of your team or player from a dedicated camera angle.">Action shot photography</span> — 2 tournament games</li>
           <li>Raw content delivered &amp; stored for every player</li>
-          <li>2 Hype Videos (1 per game)</li>
-          <li>2 Highlight Recaps (1 per game)</li>
+          <li><span class="tip" data-tip="60–90 second mixtape-style video with your best plays from the game, slow mo, b-roll, transitions, and music of your choice.">2 Hype Videos</span> (1 per game)</li>
+          <li><span class="tip" data-tip="5-minute video showcasing all the best plays of the game, similar to 'NHL Highlights' on YouTube.">2 Highlight Recaps</span> (1 per game)</li>
         </ul>
         <div class="pkg-addon">+$500/additional game — full game recorded; +$300 for additional hype video &amp; highlight recap</div>
         <a href="https://calendly.com/puckpromedia-info/talktopuckpro?hide_gdpr_banner=1" target="_blank" rel="noopener" class="pkg-cta">Reserve This Package</a>
@@ -507,8 +552,8 @@
         <div class="pkg-team-note">$50 per player · team of 15</div>
         <hr class="pkg-divider" />
         <ul class="pkg-features">
-          <li>Full game recording — 1 tournament game</li>
-          <li>Action shot photography — 1 tournament game</li>
+          <li><span class="tip" data-tip="Full game recorded in 4K quality from a dedicated videographer &amp; camera angle. All shifts captured.">Full game recording</span> — 1 tournament game</li>
+          <li><span class="tip" data-tip="100+ edited action shots of your team or player from a dedicated camera angle.">Action shot photography</span> — 1 tournament game</li>
           <li>Raw content delivered &amp; stored for every player</li>
         </ul>
         <div class="pkg-addon">&nbsp;</div>
@@ -530,10 +575,10 @@
         <div class="pkg-team-note">Individual player</div>
         <hr class="pkg-divider" />
         <ul class="pkg-features">
-          <li>2 games fully recorded (all shifts)</li>
-          <li>Action shot photography — 1 game</li>
-          <li>Hype Video using footage from both games</li>
-          <li>Custom photo graphic</li>
+          <li><span class="tip" data-tip="All shifts recorded in 4K quality, focused on your player, from a dedicated videographer &amp; camera angle.">2 games fully recorded</span> (all shifts)</li>
+          <li><span class="tip" data-tip="100+ edited action shots of your player from a dedicated camera angle.">Action shot photography</span> — 1 game</li>
+          <li><span class="tip" data-tip="60–90 second mixtape-style video with your best plays from both games, slow mo, b-roll, transitions, and music of your choice.">Hype Video</span> using footage from both games</li>
+          <li><span class="tip" data-tip="Digital 'player card' graphic with team, name, number, and action photo. Perfect for sharing on social media.">Custom photo graphic</span></li>
           <li>Raw content delivered &amp; stored</li>
         </ul>
         <div class="pkg-addon">+$400/additional game — all shifts recorded &amp; footage added to Hype Video</div>
@@ -549,9 +594,9 @@
         <div class="pkg-team-note">Individual player</div>
         <hr class="pkg-divider" />
         <ul class="pkg-features">
-          <li>1 game fully recorded (all shifts)</li>
-          <li>Action shot photography — 1 game</li>
-          <li>Hype Video</li>
+          <li><span class="tip" data-tip="All shifts recorded in 4K quality, focused on your player, from a dedicated videographer &amp; camera angle.">1 game fully recorded</span> (all shifts)</li>
+          <li><span class="tip" data-tip="100+ edited action shots of your player from a dedicated camera angle.">Action shot photography</span> — 1 game</li>
+          <li><span class="tip" data-tip="60–90 second mixtape-style video with your best plays from the game, slow mo, b-roll, transitions, and music of your choice.">Hype Video</span></li>
           <li>Raw content delivered &amp; stored</li>
         </ul>
         <div class="pkg-addon">&nbsp;</div>
