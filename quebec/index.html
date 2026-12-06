@@ -366,6 +366,32 @@
   letter-spacing: .04em;
 }
 .work-card a:hover { color: #fff; }
+.work-card.photo-card {
+  padding-top: 125%; /* 4:5 portrait ratio */
+  background: #111;
+}
+.work-card.photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.work-card.photo-card:hover img { transform: scale(1.03); }
+.work-card.photo-card .photo-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px 14px 14px;
+  background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 100%);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+}
 
 /* Testimonials */
 .testimonial-grid {
@@ -683,16 +709,21 @@
       <!-- Add more recap cards here -->
     </div>
 
-    <!-- Action Shots -->
+    <!-- Custom Photo Graphics -->
     <div class="work-panel work-grid" id="panel-photos">
-      <div class="work-card">
-        <div class="work-card-inner">
-          <svg width="44" height="44" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/></svg>
-          <span class="work-card-label">Action Shots</span>
-          <a href="https://puckpromedia.com/#our-work" target="_blank" rel="noopener">View Gallery →</a>
-        </div>
+      <div class="work-card photo-card">
+        <img src="/assets/quebec-samples/bame31.png" alt="Lincoln Bame #31 – Hershey Jr. Bears – Quebec Pee-Wee custom photo graphic" loading="lazy" />
+        <div class="photo-label">Lincoln Bame · Hershey Jr. Bears</div>
       </div>
-      <!-- Add more photo cards here -->
+      <div class="work-card photo-card">
+        <img src="/assets/quebec-samples/mcdonough92.png" alt="Killian McDonough #92 – Atlantic Selects – Quebec Pee-Wee custom photo graphic" loading="lazy" />
+        <div class="photo-label">Killian McDonough · Atlantic Selects</div>
+      </div>
+      <div class="work-card photo-card">
+        <img src="/assets/quebec-samples/shouneyia28.png" alt="Jordan Shouneyia #28 – Honeybaked – Quebec Pee-Wee custom photo graphic" loading="lazy" />
+        <div class="photo-label">Jordan Shouneyia · Honeybaked</div>
+      </div>
+      <!-- Add more photo graphic cards here -->
     </div>
   </div>
 </section>
