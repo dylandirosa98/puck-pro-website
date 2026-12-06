@@ -45,12 +45,11 @@
 .qc-hero h1 {
   font-family: 'Poppins', sans-serif;
   font-weight: 900;
-  font-size: clamp(1.6rem, 3.6vw, 3rem);
-  line-height: 1.07;
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  line-height: 1.1;
   letter-spacing: -.02em;
-  text-transform: uppercase;
   color: #0A0A0A;
-  max-width: 22ch;
+  max-width: 20ch;
   margin: 0 auto 20px;
 }
 .qc-hero-sub {
@@ -425,6 +424,35 @@
   line-height: 1.6;
 }
 
+/* Work tabs */
+.work-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.work-tab {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #666;
+  background: #f0f0f0;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.work-tab:hover { background: #e0e0e0; color: #0A0A0A; }
+.work-tab.active {
+  background: #0A0A0A;
+  color: #fff;
+}
+.work-panel { display: none; }
+.work-panel.active { display: grid; }
+
 /* Mobile */
 @media (max-width: 768px) {
   .qc-hero { padding: calc(96px + 20px) 20px 48px; }
@@ -469,8 +497,8 @@
 <section class="qc-hero">
   <div class="container">
     <p class="qc-eyebrow">Quebec International Pee-Wee Tournament</p>
-    <h1>Make Your Quebec Experience Last Forever With Professional Media</h1>
-    <p class="qc-hero-sub">Capture every moment of this once-in-a-lifetime tournament with PuckPro Media's photography &amp; videography services — from the first faceoff to the final buzzer.</p>
+    <h1>Your player gets one Quebec tournament. Make the memories last forever.</h1>
+    <p class="qc-hero-sub">Professional videography &amp; photography that captures the goals, celebrations, friendships, and unforgettable moments of the Quebec International Pee-Wee Tournament.</p>
   </div>
 </section>
 
@@ -609,39 +637,61 @@
   <div class="container">
     <p class="section-label">Our Work</p>
     <h2 class="section-title">See What We Deliver</h2>
-    <p class="section-sub">From behind-the-scenes documentaries to high-energy highlight reels — here's a look at what PuckPro creates.</p>
+    <p class="section-sub">Browse by deliverable type — from full documentaries to hype videos, action shots, and more.</p>
 
-    <div class="work-grid">
+    <div class="work-tabs" role="tablist">
+      <button class="work-tab active" role="tab" aria-selected="true" onclick="switchTab('documentary', this)">Documentaries</button>
+      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('hype', this)">Hype Videos</button>
+      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('recap', this)">Highlight Recaps</button>
+      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('photos', this)">Action Shots</button>
+    </div>
+
+    <!-- Documentaries -->
+    <div class="work-panel work-grid active" id="panel-documentary">
       <div class="work-card">
         <div class="work-card-inner">
-          <svg width="44" height="44" viewBox="0 0 52 52" fill="none">
-            <circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
-            <polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/>
-          </svg>
-          <span class="work-card-label">Documentary Sample</span>
+          <svg width="44" height="44" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/></svg>
+          <span class="work-card-label">Documentary</span>
           <a href="https://www.youtube.com/watch?v=IAJBBIRUpkc" target="_blank" rel="noopener">Watch "Behind the B" →</a>
         </div>
       </div>
+      <!-- Add more documentary cards here -->
+    </div>
+
+    <!-- Hype Videos -->
+    <div class="work-panel work-grid" id="panel-hype">
       <div class="work-card">
         <div class="work-card-inner">
-          <svg width="44" height="44" viewBox="0 0 52 52" fill="none">
-            <circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
-            <polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/>
-          </svg>
-          <span class="work-card-label">Hype Video Sample</span>
+          <svg width="44" height="44" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/></svg>
+          <span class="work-card-label">Hype Video</span>
           <a href="https://www.instagram.com/reel/DUy5niFDhA8/" target="_blank" rel="noopener">Watch on Instagram →</a>
         </div>
       </div>
+      <!-- Add more hype video cards here -->
+    </div>
+
+    <!-- Highlight Recaps -->
+    <div class="work-panel work-grid" id="panel-recap">
       <div class="work-card">
         <div class="work-card-inner">
-          <svg width="44" height="44" viewBox="0 0 52 52" fill="none">
-            <circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
-            <polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/>
-          </svg>
-          <span class="work-card-label">Highlight Recap Sample</span>
+          <svg width="44" height="44" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/></svg>
+          <span class="work-card-label">Highlight Recap</span>
           <a href="https://www.instagram.com/reel/Dfs3-yPSQTK/" target="_blank" rel="noopener">Watch on Instagram →</a>
         </div>
       </div>
+      <!-- Add more recap cards here -->
+    </div>
+
+    <!-- Action Shots -->
+    <div class="work-panel work-grid" id="panel-photos">
+      <div class="work-card">
+        <div class="work-card-inner">
+          <svg width="44" height="44" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/><polygon points="21,17 37,26 21,35" fill="rgba(255,255,255,.2)"/></svg>
+          <span class="work-card-label">Action Shots</span>
+          <a href="https://puckpromedia.com/#our-work" target="_blank" rel="noopener">View Gallery →</a>
+        </div>
+      </div>
+      <!-- Add more photo cards here -->
     </div>
   </div>
 </section>
@@ -726,6 +776,14 @@ if(window.location.hash) history.replaceState(null, '', window.location.pathname
 window.scrollTo(0, 0);
 document.addEventListener('DOMContentLoaded', function(){ window.scrollTo(0, 0); });
 window.addEventListener('load', function(){ window.scrollTo(0, 0); });
+
+window.switchTab = function(id, btn) {
+  document.querySelectorAll('.work-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.work-tab').forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+};
 
 (function(){
   function lockNav(){
