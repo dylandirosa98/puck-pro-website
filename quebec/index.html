@@ -916,22 +916,14 @@ window.scrollTo(0, 0);
 document.addEventListener('DOMContentLoaded', function(){ window.scrollTo(0, 0); });
 window.addEventListener('load', function(){ window.scrollTo(0, 0); });
 
-window.handleQcForm = function(e) {
+window.handleQcForm = async function(e) {
   e.preventDefault();
   var form = document.getElementById('qcLeadForm');
-  var data = new FormData(form);
-  // Send to Formspree (replace with your endpoint) or just show success
-  fetch('https://formspree.io/f/REPLACE_ME', {
-    method: 'POST',
-    body: data,
-    headers: { 'Accept': 'application/json' }
-  }).then(function(r) {
+  var sent = await window.submitPuckProForm(form, 'quebec-inquiry');
+  if (sent) {
     form.style.display = 'none';
     document.getElementById('qcFormSuccess').style.display = 'block';
-  }).catch(function() {
-    form.style.display = 'none';
-    document.getElementById('qcFormSuccess').style.display = 'block';
-  });
+  }
 };
 
 window.switchTab = function(id, btn) {
