@@ -527,6 +527,134 @@
   letter-spacing: .07em;
 }
 
+/* Google review carousel (scoped to QC page) */
+.qc-google-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.qc-google-score {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  color: #0A0A0A;
+  line-height: 1;
+}
+.qc-google-stars-row {
+  color: #fbbc04;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+.qc-google-count {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+}
+.qc-reviews-carousel-wrap {
+  overflow: hidden;
+  margin: 0 -8px;
+}
+.qc-reviews-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 8px 12px;
+}
+.qc-reviews-carousel::-webkit-scrollbar { display: none; }
+.qc-review-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  padding: 24px 24px 28px;
+  min-width: 340px;
+  max-width: 380px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  border-radius: 8px;
+}
+.qc-review-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.qc-reviewer-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.qc-reviewer-info { flex: 1; }
+.qc-reviewer-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0A0A0A;
+  margin-bottom: 3px;
+}
+.qc-reviewer-meta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: #888;
+  font-weight: 500;
+}
+.qc-google-card-stars {
+  color: #fbbc04;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.qc-review-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13.5px;
+  color: #444;
+  line-height: 1.75;
+}
+.qc-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.qc-carousel-btn {
+  background: none;
+  border: 1px solid #ddd;
+  color: #666;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .15s, color .15s;
+  flex-shrink: 0;
+}
+.qc-carousel-btn:hover { border-color: #0A0A0A; color: #0A0A0A; }
+.qc-reviews-google-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .8rem;
+  font-weight: 700;
+  color: #1a73e8;
+  text-decoration: none;
+  letter-spacing: .02em;
+  margin-left: 8px;
+}
+.qc-reviews-google-link:hover { text-decoration: underline; }
+
 /* CTA Band */
 .qc-cta-band {
   background: #0A0A0A;
@@ -832,26 +960,147 @@
 <section class="qc-section-alt" id="testimonials">
   <div class="container">
     <p class="section-label">What Families Say</p>
-    <h2 class="section-title">Trusted by Hockey Families Across the Northeast</h2>
-    <p class="section-sub">Don't take our word for it — here's what parents and players say about working with PuckPro.</p>
+    <h2 class="section-title">Trusted by Hockey Families Since 2024</h2>
 
-    <div class="testimonial-grid">
-      <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"Jack and his team are amazing. He is prompt, flexible, and very knowledgeable. His finished product is extremely professional. He always seems to make the times work, even on short notice. I have used PuckPro several times and couldn't be happier."</p>
-        <div class="testimonial-author">Hockey Parent</div>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"PuckPro, with very short notice, was able to get things organized and make incredible recruiting videos. There was outstanding communication and their fees were very reasonable. A very special thanks for a very professional job."</p>
-        <div class="testimonial-author">Hockey Parent · Nashua, NH</div>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">"PuckPro Media delivers outstanding work and truly goes above and beyond for their clients. The quality of their content is top-notch — creative, professional, and always tailored to exactly what's needed. Highly recommend."</p>
-        <div class="testimonial-author">Hockey Parent</div>
+    <div class="qc-google-summary">
+      <svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="qc-google-score">5.0</span>
+          <span class="qc-google-stars-row">★★★★★</span>
+          <span class="qc-google-count">67 Google Reviews</span>
+        </div>
       </div>
     </div>
+
+    <div class="qc-reviews-carousel-wrap">
+      <div class="qc-reviews-carousel" id="qcReviewsCarousel">
+
+        <!-- 1: Ingrid Bennett -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#0f9d58;">I</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Ingrid Bennett</p>
+              <p class="qc-reviewer-meta">8 reviews · 3 photos</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">Puck Pro Media delivers outstanding work and truly goes above and beyond for their clients. The quality of their content is top-notch—creative, professional, and always tailored to exactly what's needed. What really sets them apart is their incredible customer service. They are responsive, easy to work with, and genuinely care about making sure everything is perfect. Highly recommend Puck Pro Media to anyone looking for excellent results and a great experience!</p>
+        </div>
+
+        <!-- 2: Artem Mikhaylov -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#e8710a;">A</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Artem Mikhaylov</p>
+              <p class="qc-reviewer-meta">1 review</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">Puck Pro Media did an incredible job creating reels for us and producing a 12-minute documentary film. Their creativity, attention to detail, and ability to capture the heart of our program were outstanding. The final products were professional, engaging, and perfectly showcased what Euro Star Hockey is all about. We couldn't be happier with the results and highly recommend Puck Pro Media to anyone looking for high-quality sports media production.</p>
+        </div>
+
+        <!-- 3: J C -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#1a73e8;">J</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">J C</p>
+              <p class="qc-reviewer-meta">1 review</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">We absolutely loved the still pictures and highlight videos! The pictures turned out great, and the coverage really captured the excitement of the game. The boys especially loved the hype video and were so excited to watch it! It's awesome to have these memories to look back on, and we really appreciate the time and effort that went into capturing these moments. We couldn't be happier with how everything turned out!</p>
+        </div>
+
+        <!-- 4: Christopher O'Brien -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#a142f4;">C</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Christopher O'Brien</p>
+              <p class="qc-reviewer-meta">4 reviews</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">Jack and the team are 5⭐! My son participated in the Mayhem at the Mall tournament and PuckPro went above and beyond to produce clips, social posts, and an amazing game footage. Their work is exceptional and I would highly recommend having them come and work a game or a tournament wherever you are.</p>
+        </div>
+
+        <!-- 5: Halpin Family -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#e8710a;">H</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Halpin Family</p>
+              <p class="qc-reviewer-meta">2 reviews</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">PuckPro Media goes above and beyond to produce a product that you are happy with. I had a couple of annoying changes I requested and Jack handled them professionally and without hesitation. In a world where customer service is declining, Jack and PuckPro media go the extra mile to ensure you are happy with their finished product. I highly recommend Jack and his team. You will not be disappointed with their service!</p>
+        </div>
+
+        <!-- 6: Curt Reger -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#1a73e8;">C</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Curt Reger</p>
+              <p class="qc-reviewer-meta">3 reviews · 1 photo</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">Our hockey club has used PuckPro Media on several occasions. They're always professional, on time, and deliver what they promise. They provide outstanding pictures, videos, and reels of our athletes. Their prices are great and they are easy to work with. Our players get very excited when they see PuckPro Media on the bench during games. I highly recommend their services!</p>
+        </div>
+
+        <!-- 7: Lee Verde -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#0f9d58;">L</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Lee Verde</p>
+              <p class="qc-reviewer-meta">4 reviews</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">We met Jack at a roller hockey tournament when he was just getting started and right away I was impressed with his passion, professionalism and the quality of his work! His business took off real quick due to his dedication and drive and he has grown rapidly. If you're looking for professional video of your hockey game, look no further! Videos are high quality and well edited in a very timely manner. I 100% recommend whether it's for roller or ice hockey, you will not be disappointed! We just hired him to shoot a game for us near Philly. He did an amazing job capturing each kid in the team. Highly recommend!</p>
+        </div>
+
+        <!-- 8: Kristin Maloney -->
+        <div class="qc-review-card">
+          <div class="qc-review-card-top">
+            <div class="qc-reviewer-avatar" style="background:#a142f4;">K</div>
+            <div class="qc-reviewer-info">
+              <p class="qc-reviewer-name">Kristin Maloney</p>
+              <p class="qc-reviewer-meta">2 reviews</p>
+            </div>
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex-shrink:0;opacity:.85"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          </div>
+          <div class="qc-google-card-stars">★★★★★</div>
+          <p class="qc-review-text">Puck Pro Media is the way to go! They have so much to offer and do high-quality work. The highlight reel at our game at Xfinity Mobile Arena was jaw dropping! The video they created captured so many incredible moments from the game!</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="qc-carousel-controls">
+      <button class="qc-carousel-btn" id="qcPrev" aria-label="Previous reviews" onclick="qcScroll(-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="qc-carousel-btn" id="qcNext" aria-label="Next reviews" onclick="qcScroll(1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <a href="https://share.google/9bX8CBJOKBlsXlqQY" target="_blank" rel="noopener" class="qc-reviews-google-link">Read all 67 reviews on Google →</a>
+    </div>
+
   </div>
 </section>
 
@@ -924,6 +1173,13 @@ window.handleQcForm = async function(e) {
     form.style.display = 'none';
     document.getElementById('qcFormSuccess').style.display = 'block';
   }
+};
+
+window.qcScroll = function(dir) {
+  var carousel = document.getElementById('qcReviewsCarousel');
+  var card = carousel.querySelector('.qc-review-card');
+  var cardW = card ? card.offsetWidth + 20 : 360;
+  carousel.scrollBy({ left: dir * cardW, behavior: 'smooth' });
 };
 
 window.switchTab = function(id, btn) {
