@@ -708,6 +708,11 @@
   background: #0A0A0A;
   color: #fff;
 }
+.shorts-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.short-card { padding-top: 177.78%; }
+.photos-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.work-card.photo-land { padding-top: 66.67%; }
+@media (max-width: 768px) { .shorts-grid { grid-template-columns: repeat(2, 1fr); } .photos-grid { grid-template-columns: 1fr; } }
 .work-panel { display: none; }
 .work-panel.active { display: grid; }
 
@@ -756,8 +761,83 @@
   </div>
 </section>
 
+<!-- ── EXAMPLE WORK ── -->
+<section class="qc-section-alt" id="work">
+  <div class="container">
+    <p class="section-label">Our Work</p>
+    <h2 class="section-title">See What We Deliver</h2>
+    <p class="section-sub">Browse by service type and see the work we deliver at tournaments.</p>
+
+    <div class="work-tabs" role="tablist">
+      <button class="work-tab active" role="tab" aria-selected="true" onclick="switchTab('hype', this)">Hype Videos</button>
+      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('recap', this)">Highlight Recaps</button>
+      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('shorts', this)">Social Media Shorts</button>
+      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('photos', this)">Action Shots</button>
+    </div>
+
+    <!-- Hype Videos -->
+    <div class="work-panel work-grid active" id="panel-hype">
+      <div class="work-card">
+        <iframe src="https://player.mux.com/J8BoyOY1GxjrtaWW02sROjsfpEgmTx6Zl02UiOhJ70200Xg?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.mux.com/NirM9lnh68ncLNu4z9y2xvtxwQO2L7mBrQ00Kpc9nwhU?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.mux.com/58df56Agws8lRs4jsQ3wjFO9HdSJjBcnkrJojd9ArUQ?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="work-card">
+        <iframe src="https://player.mux.com/ZKYcUFfi5iD02hoMeQO7H8mF3HKf2GcScdUIq61m93B8?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <!-- Add more hype video cards here -->
+    </div>
+
+    <!-- Highlight Recaps -->
+    <div class="work-panel work-grid" id="panel-recap">
+      <div class="work-card">
+        <iframe src="https://player.mux.com/N4PBuEc24AKBSw02SXqSk3jlkM502QNToJAgEALTjfpTw?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <!-- Add more recap cards here -->
+    </div>
+
+    <!-- Social Media Shorts -->
+    <div class="work-panel work-grid shorts-grid" id="panel-shorts">
+      <div class="work-card short-card">
+        <iframe src="https://player.mux.com/NKG00zbZdVpbu76YDvQTJ5WBgd00BlGqMH3ZBsVS02LDcU?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="work-card short-card">
+        <iframe src="https://player.mux.com/1e02Crp9glumSRpsAyXH02DH00UgX500PTaDV5jUPT58GMQ?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="work-card short-card">
+        <iframe src="https://player.mux.com/Z4NqNa2lCqLBdVZ7mXvjiLStnQlUruvgDp3kmw75Qv8?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="work-card short-card">
+        <iframe src="https://player.mux.com/iRgZUN9SLmPQ4Q11kfV5r9rDqk009ALEgjwgFrkhOmpo?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <!-- Add more shorts here -->
+    </div>
+
+    <!-- Action Shots -->
+    <div class="work-panel work-grid photos-grid" id="panel-photos">
+      <div class="work-card photo-card photo-land">
+        <img src="/assets/grizz-cup/photos/ny-dynamo.jpg" alt="Youth hockey player in a NY Dynamo jersey with the puck" loading="lazy" />
+      </div>
+      <div class="work-card photo-card photo-land">
+        <img src="/assets/grizz-cup/photos/skylands-kings.jpg" alt="Youth hockey player in a Skylands Kings jersey skating" loading="lazy" />
+      </div>
+      <div class="work-card photo-card photo-land">
+        <img src="/assets/grizz-cup/photos/ir-shot.jpg" alt="Youth hockey player in an orange and white jersey taking a shot" loading="lazy" />
+      </div>
+      <div class="work-card photo-card photo-land">
+        <img src="/assets/grizz-cup/photos/avalanche-celebration.jpg" alt="Player celebrating a goal with stick raised" loading="lazy" />
+      </div>
+      <!-- Add more photos here -->
+    </div>
+  </div>
+</section>
+
 <!-- ── PACKAGES ── -->
-<section class="qc-section-alt" id="packages">
+<section class="qc-section" id="packages">
   <div class="container">
     <p class="section-label">Grizz Cup 2026</p>
     <h2 class="section-title">Media Packages for Teams and Families</h2>
@@ -814,45 +894,6 @@
         </ul>
         <a href="https://buy.stripe.com/eVqaEY1wtgCg1BV8q6eUV0B" target="_blank" rel="noopener" class="pkg-cta">Reserve Photos</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EXAMPLE WORK ── -->
-<section class="qc-section" id="work">
-  <div class="container">
-    <p class="section-label">Our Work</p>
-    <h2 class="section-title">See What We Deliver</h2>
-    <p class="section-sub">Browse by service type and see the work we deliver at tournaments.</p>
-
-    <div class="work-tabs" role="tablist">
-      <button class="work-tab active" role="tab" aria-selected="true" onclick="switchTab('hype', this)">Hype Videos</button>
-      <button class="work-tab" role="tab" aria-selected="false" onclick="switchTab('recap', this)">Highlight Recaps</button>
-    </div>
-
-    <!-- Hype Videos -->
-    <div class="work-panel work-grid active" id="panel-hype">
-      <div class="work-card">
-        <iframe src="https://player.mux.com/J8BoyOY1GxjrtaWW02sROjsfpEgmTx6Zl02UiOhJ70200Xg?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="work-card">
-        <iframe src="https://player.mux.com/NirM9lnh68ncLNu4z9y2xvtxwQO2L7mBrQ00Kpc9nwhU?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="work-card">
-        <iframe src="https://player.mux.com/58df56Agws8lRs4jsQ3wjFO9HdSJjBcnkrJojd9ArUQ?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="work-card">
-        <iframe src="https://player.mux.com/ZKYcUFfi5iD02hoMeQO7H8mF3HKf2GcScdUIq61m93B8?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <!-- Add more hype video cards here -->
-    </div>
-
-    <!-- Highlight Recaps -->
-    <div class="work-panel work-grid" id="panel-recap">
-      <div class="work-card">
-        <iframe src="https://player.mux.com/N4PBuEc24AKBSw02SXqSk3jlkM502QNToJAgEALTjfpTw?preload=metadata" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <!-- Add more recap cards here -->
     </div>
   </div>
 </section>
