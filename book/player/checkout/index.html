@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Your Booking | PuckPro Media</title>
+  <meta name="description" content="Complete your PuckPro Media booking." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '000000000000000');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=000000000000000&ev=PageView&noscript=1"/></noscript>
+  <link rel="stylesheet" href="/book/packages.css" />
+</head>
+<body>
+
+<!-- NAV (matches main site) -->
+<nav id="nav" class="scrolled" style="background:#fff;border-bottom:1px solid rgba(0,0,0,.08);">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/logo-white.png" alt="PuckPro Media" />
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/#our-work">Our Work</a>
+      <a href="/book/">Work with PuckPro</a>
+      <a href="/join/">Join Our Team</a>
+      <a href="/#contact">Contact Us</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="/">Home</a>
+    <a href="/#our-work">Our Work</a>
+    <a href="/book/">Work with PuckPro</a>
+    <a href="/join/">Join Our Team</a>
+    <a href="/#contact">Contact Us</a>
+  </div>
+</nav>
+
+
+<section class="co-wrap">
+  <div class="container">
+    <div class="co-grid">
+      <div>
+        <a class="bk-back" href="/book/player/">← Back to packages</a>
+        <h1 class="co-title">Complete Your Booking</h1>
+        <p class="co-sub" id="pkgLine"></p>
+        <div class="co-progress" id="progress"><span></span><span></span><span></span></div>
+        <form id="coForm" novalidate>
+
+    <section class="co-step" data-step="hype">
+      <h2>Add a Hype Video?</h2>
+      <p>Turn your best plays into a shareable mixtape. Add one hype video per game, up to the number of games in your package.</p>
+      <label class="co-opt" id="hypeOpt">
+        <input type="checkbox" id="hypeCheck" />
+        <div class="co-opt-body">
+          <div class="co-opt-name"><span>Hype Video</span><span class="co-opt-price">$200 / game</span></div>
+          <div class="co-opt-desc">60–90 second mixtape-style video with your best plays from the game, slow mo, b-roll, transitions, and music of your choice.</div>
+          <div class="co-qty" onclick="event.stopPropagation()">
+            <span>Quantity</span>
+            <button type="button" id="hypeMinus" aria-label="Fewer">−</button>
+            <output id="hypeQty">1</output>
+            <button type="button" id="hypePlus" aria-label="More">+</button>
+            <small id="hypeMax"></small>
+          </div>
+        </div>
+      </label>
+    </section>
+    <section class="co-step" data-step="storage">
+      <h2>File Storage</h2>
+      <p>Everything we film and edit for you can live in your own portal.</p>
+      <label class="co-opt on" id="storOpt">
+        <input type="checkbox" id="storCheck" checked />
+        <div class="co-opt-body">
+          <div class="co-opt-name"><span>File storage on PuckPro Studio</span><span class="co-opt-price">$19 / month</span></div>
+          <div class="co-opt-desc">First 30 days free. Keep your files organized and hosted on our storage portal for easy access, viewing, downloading, and sharing. Cancel at any time.</div>
+        </div>
+      </label>
+    </section>
+
+    <section class="co-step" data-step="info">
+      <h2>Player Details</h2>
+      <p>Tell us who we're filming so we can get everything lined up.</p>
+      <div class="co-fields">
+        <div><label for="q-name">Name</label><input id="q-name" name="name" required autocomplete="name" /></div>
+        <div><label for="q-phone">Phone Number</label><input id="q-phone" name="phone" type="tel" required autocomplete="tel" /></div>
+        <div class="full"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required autocomplete="email" /></div>
+        
+        <div><label for="q-player">Player Name</label><input id="q-player" name="player_name" required /></div>
+        <div><label for="q-jersey">Player Jersey #</label><input id="q-jersey" name="jersey_number" required /></div>
+        <div><label for="q-team">Team</label><input id="q-team" name="team" required /></div>
+        <div><label for="q-age">Age Group</label><input id="q-age" name="age_group" placeholder="e.g. 14U" required /></div>
+        <div class="full"><label for="q-pos">Player Position</label><select id="q-pos" name="position" required><option value="">Select…</option><option>Forward</option><option>Defense</option><option>Goalie</option></select></div>
+      </div>
+      <input type="hidden" name="package" id="f-package" /><input type="hidden" name="hype_videos" id="f-hype" /><input type="hidden" name="file_storage" id="f-storage" /><input type="hidden" name="due_today" id="f-total" />
+    </section>
+          <div class="co-nav"><button type="button" class="co-btn ghost" id="backBtn">Back</button><button type="button" class="co-btn" id="nextBtn">Continue</button></div>
+        </form>
+        <div class="co-done" id="done"><h2>You're All Set!</h2><p>We've received your booking details. Our team will reach out within 24 hours to confirm everything and get your games scheduled.</p></div>
+      </div>
+      <aside class="co-summary">
+        <h3>Order Summary</h3>
+        <div id="sumRows"></div>
+        <div class="co-total"><span>Due today</span><span id="sumTotal"></span></div>
+        <p class="co-note" id="sumNote"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (matches main site) -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="/logo-white.png" alt="PuckPro Media" class="footer-logo" />
+        <p class="footer-body">Helping players use video to get recruited &amp; develop their game.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Menu</p>
+        <a href="/" class="footer-link">Home</a>
+        <a href="/#our-work" class="footer-link">Our Work</a>
+        <a href="/book/" class="footer-link">Work with PuckPro</a>
+        <a href="/join/" class="footer-link">Join Our Team</a>
+        <a href="/#contact" class="footer-link">Contact Us</a>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <a href="tel:8566602691" class="footer-link footer-contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          (856) 660-2691
+        </a>
+        <a href="mailto:booking@puckpromedia.com" class="footer-link footer-contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          booking@puckpromedia.com
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PuckPro Media LLC. All rights reserved.</p>
+      <a href="/terms/" class="footer-link">Terms of Service</a>
+      <span style="color:#333;margin:0 8px">·</span>
+      <a href="/privacy/" class="footer-link">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/main.js"></script>
+<script>
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+(function(){ function lock(){ var n=document.getElementById('nav'); if(n) n.classList.add('scrolled'); } lock(); window.addEventListener('scroll',lock,{passive:true}); })();
+
+var KIND = 'player';
+var PKGS = {"top-shelf": {"name": "Top Shelf Package", "price": 3999, "games": 8, "sub": "8 games filmed"}, "prospect": {"name": "Prospect Package", "price": 1995, "games": 4, "sub": "4 games filmed"}, "kickstart": {"name": "Highlight Kickstart Package", "price": 975, "games": 2, "sub": "2 games filmed"}};
+var HYPE_PRICE = 200, STORAGE_PRICE = 19;
+// TODO: set to the serverless function that creates the Stripe Checkout Session
+// (expects POST JSON, returns { url }). While blank, bookings are saved by email only.
+var CHECKOUT_ENDPOINT = '';
+
+var pkg = PKGS[new URLSearchParams(location.search).get('pkg')];
+if(!pkg){ location.replace('/book/' + KIND + '/'); }
+var money = function(n){ return '$' + n.toLocaleString('en-US'); };
+var steps = Array.prototype.slice.call(document.querySelectorAll('.co-step'));
+var bars = document.querySelectorAll('#progress span');
+var idx = 0, hypeQty = 0;
+var hypeCheck = document.getElementById('hypeCheck'), storCheck = document.getElementById('storCheck');
+
+document.getElementById('pkgLine').textContent = pkg.name + ' · ' + money(pkg.price) + (pkg.note ? ' · ' + pkg.note : '');
+
+function dueToday(){ return pkg.price + hypeQty * HYPE_PRICE; }
+function renderSummary(){
+  var rows = '<div class="co-row"><span>' + pkg.name + '<small>' + pkg.sub + '</small></span><b>' + money(pkg.price) + '</b></div>';
+  if(hypeQty > 0) rows += '<div class="co-row"><span>Hype Video × ' + hypeQty + '<small>$200 each</small></span><b>' + money(hypeQty * HYPE_PRICE) + '</b></div>';
+  if(storCheck.checked) rows += '<div class="co-row"><span>File storage on PuckPro Studio<small>$19/month after 30 days free</small></span><b>$0</b></div>';
+  document.getElementById('sumRows').innerHTML = rows;
+  document.getElementById('sumTotal').textContent = money(dueToday());
+  document.getElementById('sumNote').textContent = storCheck.checked ? 'File storage is free for 30 days, then $19/month. Cancel any time.' : '';
+}
+function show(i){
+  idx = i;
+  steps.forEach(function(s, j){ s.classList.toggle('active', j === i); });
+  bars.forEach(function(b, j){ b.classList.toggle('on', j <= i); });
+  document.getElementById('backBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
+  document.getElementById('nextBtn').textContent = i === steps.length - 1 ? 'Complete my booking' : 'Continue';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+if(hypeCheck){
+  var qtyEl = document.getElementById('hypeQty'), opt = document.getElementById('hypeOpt');
+  document.getElementById('hypeMax').textContent = '(up to ' + pkg.games + ', one per game)';
+  var setQty = function(n){ hypeQty = Math.max(0, Math.min(pkg.games, n)); qtyEl.textContent = hypeQty; hypeCheck.checked = hypeQty > 0; opt.classList.toggle('on', hypeQty > 0); renderSummary(); };
+  hypeCheck.addEventListener('change', function(){ setQty(hypeCheck.checked ? 1 : 0); });
+  document.getElementById('hypePlus').addEventListener('click', function(e){ e.preventDefault(); setQty((hypeQty || 0) + 1); });
+  document.getElementById('hypeMinus').addEventListener('click', function(e){ e.preventDefault(); setQty(hypeQty - 1); });
+}
+storCheck.addEventListener('change', function(){ document.getElementById('storOpt').classList.toggle('on', storCheck.checked); renderSummary(); });
+
+document.getElementById('backBtn').addEventListener('click', function(){ if(idx > 0) show(idx - 1); });
+document.getElementById('nextBtn').addEventListener('click', async function(){
+  if(idx < steps.length - 1){ show(idx + 1); return; }
+  var form = document.getElementById('coForm');
+  if(!form.checkValidity()){ form.reportValidity(); return; }
+  document.getElementById('f-package').value = pkg.name + ' (' + money(pkg.price) + ')';
+  document.getElementById('f-hype').value = hypeQty;
+  document.getElementById('f-storage').value = storCheck.checked ? 'Yes (30 days free, then $19/month)' : 'No';
+  document.getElementById('f-total').value = money(dueToday());
+  var btn = document.getElementById('nextBtn');
+  btn.disabled = true;
+  // Email the booking details first so the lead is never lost
+  var fake = document.createElement('form'); fake.innerHTML = '<button type="submit"></button>';
+  form.querySelectorAll('input[name],select[name]').forEach(function(f){ fake.appendChild(f.cloneNode(true)); });
+  form.querySelectorAll('select[name]').forEach(function(s){ fake.querySelector('[name="'+s.name+'"]').value = s.value; });
+  var ok = await window.submitPuckProForm(fake, 'booking-' + KIND + '-checkout');
+  if(!ok){ btn.disabled = false; return; }
+  if(window.fbq) fbq('track', 'Lead', {content_name: 'booking-' + KIND + '-checkout'});
+  if(CHECKOUT_ENDPOINT){
+    try{
+      var data = {}; form.querySelectorAll('input[name],select[name]').forEach(function(f){ data[f.name] = f.value; });
+      var r = await fetch(CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({kind: KIND, pkg: new URLSearchParams(location.search).get('pkg'), hypeQty: hypeQty, storage: storCheck.checked, customer: data})});
+      var j = await r.json();
+      if(j.url){ location.href = j.url; return; }
+    }catch(e){}
+    alert('We saved your details, but could not open payment. Our team will contact you shortly.');
+  }
+  form.style.display = 'none'; document.getElementById('progress').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  btn.disabled = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+steps = steps; renderSummary(); show(0);
+</script>
+</body>
+</html>
