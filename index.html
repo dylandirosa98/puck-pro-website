@@ -12,6 +12,16 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/style.css" />
+<style>
+.hw{margin-bottom:56px;}
+.hw-title{font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.4rem);text-transform:uppercase;text-align:center;color:#0A0A0A;margin-bottom:10px;}
+.hw-sub{font-family:'Montserrat',sans-serif;font-size:1rem;color:#666;text-align:center;margin-bottom:44px;}
+.hw-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:960px;margin:0 auto;}
+.hw-num{width:40px;height:40px;border-radius:50%;background:#0A0A0A;color:#fff;font-family:'Poppins',sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.hw-step h3{font-family:'Poppins',sans-serif;font-weight:800;font-size:1rem;text-transform:uppercase;color:#0A0A0A;margin-bottom:8px;}
+.hw-step p{font-family:'Montserrat',sans-serif;font-size:.92rem;color:#555;line-height:1.65;}
+@media(max-width:780px){.hw-steps{grid-template-columns:1fr;gap:26px;}}
+</style>
 </head>
 <body>
 
@@ -59,41 +69,16 @@
 <!-- ── 2. VALUE PROP ────────────────────────────── -->
 <section class="section-white">
   <div class="container">
-    <div class="value-grid">
-      <div class="value-left">
-        <p class="label">What We Do</p>
-        <p class="display-dark" style="font-size:clamp(22px,3vw,36px);margin-bottom:20px;">Our 3 pillar process takes you from having nothing to send a coach, to a complete recruiting asset in less than a month.</p>
-        <p class="body-text" style="color:#555;">Professional high quality game film, a highlight video that clearly communicates the role you fill on a team, and a player profile that documents your progress and organizes everything into one central link.</p>
+    <!-- How it works -->
+    <div class="hw">
+      <h2 class="hw-title">How It Works</h2>
+      <p class="hw-sub">From booking to delivery, we handle everything.</p>
+      <div class="hw-steps">
+        <div class="hw-step"><div class="hw-num">1</div><h3>Pick your package</h3><p>Choose the package that fits, then tell us a little about your player or team.</p></div>
+        <div class="hw-step"><div class="hw-num">2</div><h3>We reach out in 24h</h3><p>Our team confirms details and schedules your games with a dedicated videographer.</p></div>
+        <div class="hw-step"><div class="hw-num">3</div><h3>We film and edit</h3><p>Games are filmed in 4K and edited by our team, then delivered to your customer storage portal.</p></div>
       </div>
-      <div class="value-right">
-
-        <!-- Pillar 1 -->
-        <div class="pillar">
-          <div class="pillar-num">01</div>
-          <div class="pillar-body">
-            <p class="pillar-title">THE FILM</p>
-            <p class="pillar-text">Our videographers come to your games and capture every shift in 4K — the edgework, zone entries, decision making, compete level — all the small details that coaches actually evaluate.</p>
-          </div>
-        </div>
-
-        <!-- Pillar 2 -->
-        <div class="pillar">
-          <div class="pillar-num">02</div>
-          <div class="pillar-body">
-            <p class="pillar-title">THE HIGHLIGHT VIDEO</p>
-            <p class="pillar-text">Our editors build your recruiting highlight video around your position-specific skillsets. We watch your shifts, identify what makes you valuable, and build a video that shows a coach exactly where you fit on a roster.</p>
-          </div>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="pillar">
-          <div class="pillar-num">03</div>
-          <div class="pillar-body">
-            <p class="pillar-title">THE HOCKEY RÉSUMÉ</p>
-            <p class="pillar-text">We tie it all together with your Hockey Résumé — a custom player website that organizes your raw footage, highlight video, academics, statistics, training, progress, and more — built to grow with you over time. A coach can click one link and understand everything they need to know.</p>
-          </div>
-        </div>
-
+      <div style="text-align:center;">
         <a id="process-video" href="#process-video" class="btn-dark" data-process-video style="display:inline-block;margin-top:36px;">Watch This Video to Learn Our Whole Process</a>
       </div>
     </div>
@@ -113,8 +98,8 @@
         <p class="stat-desc">Footage delivered in hours, not weeks.</p>
       </div>
       <div class="stat">
-        <p class="stat-num">10+ YEARS OF HOCKEY EXPERIENCE</p>
-        <p class="stat-desc">Built by players who've walked in your skates.</p>
+        <p class="stat-num">70+ 5 STAR REVIEWS</p>
+        <p class="stat-desc">Trusted by hockey families since 2024.</p>
       </div>
     </div>
   </div>
