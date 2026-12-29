@@ -170,11 +170,11 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 var KIND = 'player';
 var PKGS = {"top-shelf": {"name": "Top Shelf Package", "price": 3999, "games": 8, "sub": "8 games filmed"}, "prospect": {"name": "Prospect Package", "price": 1995, "games": 4, "sub": "4 games filmed"}, "kickstart": {"name": "Highlight Kickstart Package", "price": 975, "games": 2, "sub": "2 games filmed"}};
 var HYPE_PRICE = 200, STORAGE_PRICE = 19;
-// TODO: set to the serverless function that creates the Stripe Checkout Session
-// (expects POST JSON, returns { url }). While blank, bookings are saved by email only.
-var CHECKOUT_ENDPOINT = '';
+// What customers are charged is set in api/_booking.js. Change prices there and here together.
+var CHECKOUT_ENDPOINT = '/api/checkout';
 
-var pkg = PKGS[new URLSearchParams(location.search).get('pkg')];
+var query = new URLSearchParams(location.search);
+var pkg = PKGS[query.get('pkg')];
 if(!pkg){ location.replace('/book/' + KIND + '/'); }
 var money = function(n){ return '$' + n.toLocaleString('en-US'); };
 var steps = Array.prototype.slice.call(document.querySelectorAll('.co-step'));
@@ -222,6 +222,7 @@ document.getElementById('nextBtn').addEventListener('click', async function(){
   document.getElementById('f-total').value = money(dueToday());
   var btn = document.getElementById('nextBtn');
   btn.disabled = true;
+  saveAnswers();
   // Email the booking details first so the lead is never lost
   var fake = document.createElement('form'); fake.innerHTML = '<button type="submit"></button>';
   form.querySelectorAll('input[name],select[name]').forEach(function(f){ fake.appendChild(f.cloneNode(true)); });
@@ -232,18 +233,66 @@ document.getElementById('nextBtn').addEventListener('click', async function(){
   if(CHECKOUT_ENDPOINT){
     try{
       var data = {}; form.querySelectorAll('input[name],select[name]').forEach(function(f){ data[f.name] = f.value; });
-      var r = await fetch(CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({kind: KIND, pkg: new URLSearchParams(location.search).get('pkg'), hypeQty: hypeQty, storage: storCheck.checked, customer: data})});
+      var r = await fetch(CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({kind: KIND, pkg: query.get('pkg'), hypeQty: hypeQty, storage: storCheck.checked, customer: data})});
       var j = await r.json();
       if(j.url){ location.href = j.url; return; }
     }catch(e){}
     alert('We saved your details, but could not open payment. Our team will contact you shortly.');
   }
-  form.style.display = 'none'; document.getElementById('progress').style.display = 'none';
-  document.getElementById('done').style.display = 'block';
+  showDone();
   btn.disabled = false;
-  window.scrollTo({top:0, behavior:'smooth'});
 });
-steps = steps; renderSummary(); show(0);
+
+function showDone(message){
+  document.getElementById('coForm').style.display = 'none'; document.getElementById('progress').style.display = 'none';
+  if(message) document.querySelector('#done p').textContent = message;
+  document.getElementById('done').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Keep the answers in this tab, so someone who backs out of Stripe does not have to type them again.
+var SAVED = 'puckpro-booking-' + KIND;
+function answers(){ return document.querySelectorAll('#coForm .co-fields [name]'); }
+function saveAnswers(){
+  var saved = {hypeQty: hypeQty, storage: storCheck.checked, fields: {}};
+  answers().forEach(function(f){ saved.fields[f.name] = f.value; });
+  try{ sessionStorage.setItem(SAVED, JSON.stringify(saved)); }catch(e){}
+}
+function restoreAnswers(){
+  var saved = null;
+  try{ saved = JSON.parse(sessionStorage.getItem(SAVED)); }catch(e){}
+  if(!saved) return;
+  answers().forEach(function(f){ if(saved.fields[f.name]) f.value = saved.fields[f.name]; });
+  storCheck.checked = saved.storage; document.getElementById('storOpt').classList.toggle('on', saved.storage);
+  if(hypeCheck) setQty(saved.hypeQty);
+}
+// The browser's Back button can bring this page back exactly as it was left, with the button still off.
+window.addEventListener('pageshow', function(e){ if(e.persisted) document.getElementById('nextBtn').disabled = false; });
+
+async function showPaid(sessionId){
+  ['.co-summary', '.bk-back', '#pkgLine'].forEach(function(sel){ document.querySelector(sel).style.display = 'none'; });
+  document.querySelector('.co-title').textContent = 'Your Booking';
+  showDone('Confirming your payment…');
+  var message = "Thanks! We've received your booking. Our team will reach out within 24 hours to get your games scheduled.";
+  try{
+    var r = await fetch('/api/booking-paid?session_id=' + encodeURIComponent(sessionId));
+    var j = await r.json();
+    if(r.ok && !j.paid && !j.processing){ location.replace(location.pathname + '?pkg=' + query.get('pkg') + '&canceled=1'); return; }
+    if(j.paid) message = 'We received your payment of ' + (j.total / 100).toLocaleString('en-US', {style:'currency', currency:'USD'}) + (j.emailed ? ' and emailed you a confirmation' : '') + '. Our team will reach out within 24 hours to get your games scheduled.';
+    if(j.processing) message = 'We received your booking and your payment is processing. Our team will reach out within 24 hours to get your games scheduled.';
+    try{ sessionStorage.removeItem(SAVED); }catch(e){}
+  }catch(e){}
+  showDone(message);
+}
+
+renderSummary();
+if(query.get('session_id')){
+  showPaid(query.get('session_id'));
+}else{
+  restoreAnswers();
+  renderSummary();
+  show(query.get('canceled') ? steps.length - 1 : 0);
+}
 </script>
 </body>
 </html>
